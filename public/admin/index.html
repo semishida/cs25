@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель - China Slay 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --orange: #FF6B35;
+            --orange-dark: #E55A2B;
+            --black: #0A0A0A;
+            --gray-dark: #1A1A1A;
+            --gray-light: #2D2D2D;
+            --white: #FFFFFF;
+            --green: #4CAF50;
+            --red: #ff6b6b;
+            --blue: #2196F3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            min-height: 100vh;
+        }
+
+        /* Admin Header */
+        .admin-header {
+            background: var(--gray-dark);
+            padding: 1rem 2rem;
+            border-bottom: 2px solid var(--orange);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-title {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .admin-title h1 {
+            color: var(--orange);
+            font-size: 1.8rem;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* Admin Layout */
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Sidebar */
+        .admin-sidebar {
+            background: var(--gray-dark);
+            border-right: 1px solid var(--gray-light);
+            padding: 2rem 0;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .nav-item {
+            padding: 1rem 2rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--white);
+        }
+
+        .nav-item.active {
+            background: rgba(255, 107, 53, 0.2);
+            color: var(--orange);
+            border-left-color: var(--orange);
+        }
+
+        /* Admin Content */
+        .admin-content {
+            padding: 2rem;
+            overflow-y: auto;
+            max-height: calc(100vh - 70px);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Common Styles */
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--orange);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--orange-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: var(--gray-light);
+            color: white;
+        }
+
+        .btn-success {
+            background: var(--green);
+            color: white;
+        }
+
+        .btn-danger {
+            background: var(--red);
+            color: white;
+        }
+
+        .btn-small {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: var(--gray-dark);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 1px solid var(--gray-light);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--orange);
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--orange);
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--black);
+            border: 1px solid var(--gray-light);
+            border-radius: 6px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--gray-dark);
+            border-radius: 10px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 2px solid var(--orange);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        .modal-title {
+            color: var(--orange);
+            font-size: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--orange);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            background: var(--orange);
+            color: white;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: var(--gray-dark);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--gray-light);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--orange);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+
+        /* Table */
+        .table-container {
+            margin-top: 2rem;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: var(--gray-light);
+            padding: 1rem;
+            text-align: left;
+            color: var(--orange);
+            font-weight: 600;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--gray-light);
+        }
+
+        tr:hover {
+            background: rgba(255, 107, 53, 0.1);
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--orange);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 107, 53, 0.3);
+            border-top-color: var(--orange);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .admin-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-sidebar {
+                display: none;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Back to site button */
+        .back-button {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--gray-light);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .back-button:hover {
+            background: var(--orange);
+        }
+    </style>
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="admin-title">
+            <i class="fas fa-cog" style="color: var(--orange); font-size: 1.5rem;"></i>
+            <h1>Админ-панель China Slay 2025</h1>
+        </div>
+        <div class="admin-actions">
+            <button class="btn btn-secondary" onclick="refreshData()">
+                <i class="fas fa-redo"></i> Обновить
+            </button>
+            <button class="btn btn-primary" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Выйти
+            </button>
+        </div>
+    </header>
+
+    <!-- Admin Layout -->
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <nav class="admin-sidebar">
+            <div class="sidebar-nav">
+                <a href="#" class="nav-item active" data-tab="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Панель управления
+                </a>
+                <a href="#" class="nav-item" data-tab="nominations">
+                    <i class="fas fa-award"></i> Номинации
+                </a>
+                <a href="#" class="nav-item" data-tab="nominees">
+                    <i class="fas fa-users"></i> Номинанты
+                </a>
+                <a href="#" class="nav-item" data-tab="users">
+                    <i class="fas fa-user-friends"></i> Пользователи
+                </a>
+                <a href="#" class="nav-item" data-tab="suggestions">
+                    <i class="fas fa-lightbulb"></i> Предложения
+                </a>
+                <a href="#" class="nav-item" data-tab="settings">
+                    <i class="fas fa-cogs"></i> Настройки
+                </a>
+                <a href="/" class="nav-item" style="margin-top: 2rem; color: var(--orange);">
+                    <i class="fas fa-arrow-left"></i> На сайт
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <h2 style="color: var(--orange); margin-bottom: 2rem;">Панель управления</h2>
+                
+                <div class="stats-grid" id="stats-container">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Загрузка статистики...</p>
+                    </div>
+                </div>
+
+                <div style="margin-top: 3rem;">
+                    <h3 style="margin-bottom: 1rem; color: var(--orange);">Быстрые действия</h3>
+                    <div class="cards-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Добавить номинацию</h4>
+                                <i class="fas fa-plus" style="color: var(--orange);"></i>
+                            </div>
+                            <p style="margin-bottom: 1rem; color: rgba(255, 255, 255, 0.7);">
+                                Создайте новую номинацию для голосования
+                            </p>
+                            <button class="btn btn-primary" onclick="showCreateNominationModal()">
+                                <i class="fas fa-plus"></i> Добавить
+                            </button>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Добавить пользователя</h4>
+                                <i class="fas fa-user-plus" style="color: var(--green);"></i>
+                            </div>
+                            <p style="margin-bottom: 1rem; color: rgba(255, 255, 255, 0.7);">
+                                Создайте нового пользователя для голосования
+                            </p>
+                            <button class="btn btn-success" onclick="showCreateUserModal()">
+                                <i class="fas fa-user-plus"></i> Добавить
+                            </button>
+                        </div>
+
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">Telegram уведомления</h4>
+                                <i class="fab fa-telegram" style="color: var(--blue);"></i>
+                            </div>
+                            <p style="margin-bottom: 1rem; color: rgba(255, 255, 255, 0.7);">
+                                Настройте бота для получения уведомлений
+                            </p>
+                            <button class="btn btn-secondary" onclick="switchTab('settings')">
+                                <i class="fas fa-cogs"></i> Настроить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nominations Tab -->
+            <div id="nominations" class="tab-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h2 style="color: var(--orange);">Управление номинациями</h2>
+                    <button class="btn btn-primary" onclick="showCreateNominationModal()">
+                        <i class="fas fa-plus"></i> Добавить номинацию
+                    </button>
+                </div>
+                
+                <div id="nominations-container">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Загрузка номинаций...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nominees Tab -->
+            <div id="nominees" class="tab-content">
+                <h2 style="color: var(--orange); margin-bottom: 2rem;">Управление номинантами</h2>
+                
+                <div class="form-group" style="max-width: 300px;">
+                    <label>Выберите номинацию:</label>
+                    <select id="nomination-select" onchange="loadNominees()">
+                        <option value="">Загрузка...</option>
+                    </select>
+                </div>
+                
+                <div id="nominees-container" style="margin-top: 2rem;">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Выберите номинацию для просмотра номинантов</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Users Tab -->
+            <div id="users" class="tab-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h2 style="color: var(--orange);">Управление пользователями</h2>
+                    <button class="btn btn-success" onclick="showCreateUserModal()">
+                        <i class="fas fa-user-plus"></i> Добавить пользователя
+                    </button>
+                </div>
+                
+                <div id="users-container">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Загрузка пользователей...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Suggestions Tab -->
+            <div id="suggestions" class="tab-content">
+                <h2 style="color: var(--orange); margin-bottom: 2rem;">Предложения пользователей</h2>
+                
+                <div id="suggestions-container">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                        <p>Загрузка предложений...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings" class="tab-content">
+                <h2 style="color: var(--orange); margin-bottom: 2rem;">Настройки системы</h2>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Настройки Telegram</h3>
+                        <i class="fab fa-telegram" style="color: var(--blue);"></i>
+                    </div>
+                    
+                    <form id="telegram-settings">
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="telegram-enabled">
+                                Включить Telegram уведомления
+                            </label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Токен бота:</label>
+                            <input type="text" id="telegram-token" placeholder="1234567890:ABCdefGHIjklMNopQRstuVWXyz">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Chat ID:</label>
+                            <input type="text" id="telegram-chat-id" placeholder="-1001234567890">
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-primary" onclick="saveTelegramSettings()">
+                                <i class="fas fa-save"></i> Сохранить
+                            </button>
+                            <button type="button" class="btn btn-secondary" onclick="testTelegram()">
+                                <i class="fas fa-paper-plane"></i> Тест
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Create Nomination Modal -->
+    <div class="modal-overlay" id="create-nomination-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Добавить номинацию</h3>
+                <button class="close-modal" onclick="hideCreateNominationModal()">&times;</button>
+            </div>
+            <form id="create-nomination-form">
+                <div class="form-group">
+                    <label>Название:</label>
+                    <input type="text" id="nomination-title" placeholder="China King" required>
+                </div>
+                <div class="form-group">
+                    <label>Описание:</label>
+                    <textarea id="nomination-description" placeholder="Лучший представитель мужского пола" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>URL картинки:</label>
+                    <input type="url" id="nomination-image" placeholder="https://example.com/image.jpg">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="nomination-special">
+                        Главная номинация (China King/Queen)
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Создать</button>
+                    <button type="button" class="btn btn-secondary" onclick="hideCreateNominationModal()">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Create User Modal -->
+    <div class="modal-overlay" id="create-user-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Добавить пользователя</h3>
+                <button class="close-modal" onclick="hideCreateUserModal()">&times;</button>
+            </div>
+            <form id="create-user-form">
+                <div class="form-group">
+                    <label>Имя пользователя:</label>
+                    <input type="text" id="user-username" placeholder="username" required>
+                </div>
+                <div class="form-group">
+                    <p style="color: var(--orange); margin-top: 1rem;">
+                        Пароль будет сгенерирован автоматически и показан после создания
+                    </p>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">Создать</button>
+                    <button type="button" class="btn btn-secondary" onclick="hideCreateUserModal()">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Nominee Modal -->
+    <div class="modal-overlay" id="add-nominee-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Добавить номинанта</h3>
+                <button class="close-modal" onclick="hideAddNomineeModal()">&times;</button>
+            </div>
+            <form id="add-nominee-form">
+                <div class="form-group">
+                    <label>Имя номинанта:</label>
+                    <input type="text" id="nominee-name" placeholder="Иван Иванов" required>
+                </div>
+                <div class="form-group">
+                    <label>URL фотографии:</label>
+                    <input type="url" id="nominee-image" placeholder="https://example.com/photo.jpg">
+                </div>
+                <div class="form-group">
+                    <label>Ссылка на соцсети:</label>
+                    <input type="url" id="nominee-link" placeholder="https://instagram.com/username">
+                </div>
+                <div class="form-group">
+                    <label>Пол (для фото):</label>
+                    <select id="nominee-gender">
+                        <option value="male">Мужской</option>
+                        <option value="female">Женский</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Добавить</button>
+                    <button type="button" class="btn btn-secondary" onclick="hideAddNomineeModal()">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let currentAdmin = null;
+        let currentNominations = [];
+        let currentNominees = [];
+
+        // DOM Elements
+        const modalOverlays = document.querySelectorAll('.modal-overlay');
+        const navItems = document.querySelectorAll('.nav-item');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Check admin authentication
+            await checkAdminAuth();
+            
+            // Setup navigation
+            setupNavigation();
+            
+            // Load initial data
+            loadStats();
+            loadNominationsForAdmin();
+            
+            // Setup form submissions
+            setupForms();
+        });
+
+        // Check admin authentication
+        async function checkAdminAuth() {
+            try {
+                const response = await fetch('/api/simple-me', {
+                    credentials: 'include'
+                });
+                const data = await response.json();
+                
+                if (!data.authenticated || data.session.username !== 'admin') {
+                    window.location.href = '/';
+                    return;
+                }
+                
+                currentAdmin = data.session;
+            } catch (error) {
+                window.location.href = '/';
+            }
+        }
+
+        // Setup navigation
+        function setupNavigation() {
+            navItems.forEach(item => {
+                if (item.getAttribute('data-tab')) {
+                    item.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const tabId = item.getAttribute('data-tab');
+                        switchTab(tabId);
+                    });
+                }
+            });
+        }
+
+        // Switch tabs
+        function switchTab(tabId) {
+            // Update active nav item
+            navItems.forEach(item => {
+                if (item.getAttribute('data-tab') === tabId) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // Show active tab content
+            tabContents.forEach(content => {
+                if (content.id === tabId) {
+                    content.classList.add('active');
+                    
+                    // Load tab data if needed
+                    if (tabId === 'nominees') {
+                        loadNominationsForSelect();
+                    } else if (tabId === 'suggestions') {
+                        loadSuggestions();
+                    } else if (tabId === 'settings') {
+                        loadSettings();
+                    }
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+        }
+
+        // Load statistics
+        async function loadStats() {
+            const container = document.getElementById('stats-container');
+            
+            try {
+                const response = await fetch('/api/stats');
+                const stats = await response.json();
+                
+                container.innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-number">${stats.totalNominations}</div>
+                        <div class="stat-label">Номинаций</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${stats.totalUsers}</div>
+                        <div class="stat-label">Пользователей</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${stats.votedUsers}</div>
+                        <div class="stat-label">Проголосовало</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">${stats.totalVotes}</div>
+                        <div class="stat-label">Всего голосов</div>
+                    </div>
+                `;
+            } catch (error) {
+                container.innerHTML = '<p style="color: var(--red);">Ошибка загрузки статистики</p>';
+            }
+        }
+
+        // Load nominations for admin
+        async function loadNominationsForAdmin() {
+            const container = document.getElementById('nominations-container');
+            
+            try {
+                const response = await fetch('/api/nominations');
+                currentNominations = await response.json();
+                
+                if (currentNominations.length === 0) {
+                    container.innerHTML = '<p style="color: rgba(255, 255, 255, 0.7);">Нет номинаций</p>';
+                    return;
+                }
+                
+                let html = '<div class="cards-grid">';
+                
+                currentNominations.forEach(nomination => {
+                    html += `
+                        <div class="card">
+                            <div class="card-header">
+                                <h4 class="card-title">${nomination.title}</h4>
+                                <span style="color: ${nomination.isActive ? 'var(--green)' : 'var(--red)'};">
+                                    ${nomination.isActive ? '✅' : '❌'}
+                                </span>
+                            </div>
+                            <p style="margin-bottom: 1rem; color: rgba(255, 255, 255, 0.7);">
+                                ${nomination.description}
+                            </p>
+                            <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                                <button class="btn btn-small btn-primary" onclick="editNomination('${nomination.id}')">
+                                    <i class="fas fa-edit"></i>
+                                </button>
+                                <button class="btn btn-small ${nomination.isActive ? 'btn-danger' : 'btn-success'}" onclick="toggleNomination('${nomination.id}', ${!nomination.isActive})">
+                                    ${nomination.isActive ? '<i class="fas fa-ban"></i>' : '<i class="fas fa-check"></i>'}
+                                </button>
+                                <button class="btn btn-small btn-danger" onclick="deleteNomination('${nomination.id}')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+                container.innerHTML = html;
+                
+            } catch (error) {
+                container.innerHTML = '<p style="color: var(--red);">Ошибка загрузки номинаций</p>';
+            }
+        }
+
+        // Load nominations for select
+        async function loadNominationsForSelect() {
+            const select = document.getElementById('nomination-select');
+            
+            try {
+                const response = await fetch('/api/nominations');
+                const nominations = await response.json();
+                
+                select.innerHTML = '<option value="">Выберите номинацию</option>';
+                nominations.forEach(nomination => {
+                    select.innerHTML += `<option value="${nomination.id}">${nomination.title}</option>`;
+                });
+                
+            } catch (error) {
+                select.innerHTML = '<option value="">Ошибка загрузки</option>';
+            }
+        }
+
+        // Load nominees
+        async function loadNominees() {
+            const nominationId = document.getElementById('nomination-select').value;
+            const container = document.getElementById('nominees-container');
+            
+            if (!nominationId) {
+                container.innerHTML = '<p style="color: rgba(255, 255, 255, 0.7);">Выберите номинацию</p>';
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/nominations/${nominationId}/nominees`);
+                currentNominees = await response.json();
+                
+                if (currentNominees.length === 0) {
+                    container.innerHTML = `
+                        <div style="text-align: center; padding: 2rem;">
+                            <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 1rem;">Нет номинантов</p>
+                            <button class="btn btn-primary" onclick="showAddNomineeModal('${nominationId}')">
+                                <i class="fas fa-plus"></i> Добавить номинанта
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                let html = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3 style="color: var(--orange);">Номинанты</h3>
+                        <button class="btn btn-primary" onclick="showAddNomineeModal('${nominationId}')">
+                            <i class="fas fa-plus"></i> Добавить
+                        </button>
+                    </div>
+                    <div class="cards-grid">
+                `;
+                
+                currentNominees.forEach(nominee => {
+                    html += `
+                        <div class="card">
+                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                <img src="${nominee.image || 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop'}" 
+                                     alt="${nominee.name}" 
+                                     style="width: 60px; height: 60px; border-radius: 50%; object-fit: cover;">
+                                <div>
+                                    <h4 style="color: white; margin-bottom: 0.2rem;">${nominee.name}</h4>
+                                    <p style="color: var(--orange); font-size: 0.9rem;">
+                                        <i class="fas fa-vote-yea"></i> ${nominee.votes || 0} голосов
+                                    </p>
+                                </div>
+                            </div>
+                            ${nominee.link ? `
+                                <p style="margin-bottom: 1rem;">
+                                    <a href="${nominee.link}" target="_blank" style="color: var(--blue);">
+                                        <i class="fas fa-link"></i> Ссылка
+                                    </a>
+                                </p>
+                            ` : ''}
+                            <button class="btn btn-small btn-danger" onclick="deleteNominee('${nominationId}', '${nominee.id}')">
+                                <i class="fas fa-trash"></i> Удалить
+                            </button>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+                container.innerHTML = html;
+                
+            } catch (error) {
+                container.innerHTML = '<p style="color: var(--red);">Ошибка загрузки номинантов</p>';
+            }
+        }
+
+        // Setup forms
+        function setupForms() {
+            // Create nomination form
+            document.getElementById('create-nomination-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const title = document.getElementById('nomination-title').value;
+                const description = document.getElementById('nomination-description').value;
+                const image = document.getElementById('nomination-image').value;
+                const isSpecial = document.getElementById('nomination-special').checked;
+                
+                try {
+                    const response = await fetch('/api/admin/nominations', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ title, description, image, isSpecial }),
+                        credentials: 'include'
+                    });
+                    
+                    if (response.ok) {
+                        alert('✅ Номинация создана!');
+                        hideCreateNominationModal();
+                        loadNominationsForAdmin();
+                        document.getElementById('create-nomination-form').reset();
+                    } else {
+                        const data = await response.json();
+                        alert(`❌ ${data.error}`);
+                    }
+                } catch (error) {
+                    alert('❌ Ошибка создания номинации');
+                }
+            });
+
+            // Create user form
+            document.getElementById('create-user-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const username = document.getElementById('user-username').value;
+                
+                try {
+                    const response = await fetch('/api/admin/users', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ username }),
+                        credentials: 'include'
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (response.ok) {
+                        alert(`✅ Пользователь создан!\n\nЛогин: ${data.username}\nПароль: ${data.password}`);
+                        hideCreateUserModal();
+                        document.getElementById('create-user-form').reset();
+                    } else {
+                        alert(`❌ ${data.error}`);
+                    }
+                } catch (error) {
+                    alert('❌ Ошибка создания пользователя');
+                }
+            });
+
+            // Add nominee form
+            document.getElementById('add-nominee-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const nominationId = document.getElementById('add-nominee-form').dataset.nominationId;
+                const name = document.getElementById('nominee-name').value;
+                const image = document.getElementById('nominee-image').value;
+                const link = document.getElementById('nominee-link').value;
+                const gender = document.getElementById('nominee-gender').value;
+                
+                try {
+                    const response = await fetch(`/api/admin/nominations/${nominationId}/nominees`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name, image, link, gender }),
+                        credentials: 'include'
+                    });
+                    
+                    if (response.ok) {
+                        alert('✅ Номинант добавлен!');
+                        hideAddNomineeModal();
+                        loadNominees();
+                        document.getElementById('add-nominee-form').reset();
+                    } else {
+                        const data = await response.json();
+                        alert(`❌ ${data.error}`);
+                    }
+                } catch (error) {
+                    alert('❌ Ошибка добавления номинанта');
+                }
+            });
+        }
+
+        // Modal functions
+        function showCreateNominationModal() {
+            document.getElementById('create-nomination-modal').classList.add('active');
+        }
+
+        function hideCreateNominationModal() {
+            document.getElementById('create-nomination-modal').classList.remove('active');
+        }
+
+        function showCreateUserModal() {
+            document.getElementById('create-user-modal').classList.add('active');
+        }
+
+        function hideCreateUserModal() {
+            document.getElementById('create-user-modal').classList.remove('active');
+        }
+
+        function showAddNomineeModal(nominationId) {
+            document.getElementById('add-nominee-form').dataset.nominationId = nominationId;
+            document.getElementById('add-nominee-modal').classList.add('active');
+        }
+
+        function hideAddNomineeModal() {
+            document.getElementById('add-nominee-modal').classList.remove('active');
+        }
+
+        // API functions
+        async function toggleNomination(id, isActive) {
+            if (!confirm(`Вы уверены, что хотите ${isActive ? 'активировать' : 'деактивировать'} эту номинацию?`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/admin/nominations/${id}/toggle`, {
+                    method: 'PATCH',
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    alert('✅ Статус номинации обновлен!');
+                    loadNominationsForAdmin();
+                } else {
+                    alert('❌ Ошибка обновления номинации');
+                }
+            } catch (error) {
+                alert('❌ Ошибка обновления номинации');
+            }
+        }
+
+        async function deleteNomination(id) {
+            if (!confirm('Вы уверены, что хотите удалить эту номинацию? Все номинанты будут также удалены.')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/admin/nominations/${id}`, {
+                    method: 'DELETE',
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    alert('✅ Номинация удалена!');
+                    loadNominationsForAdmin();
+                } else {
+                    alert('❌ Ошибка удаления номинации');
+                }
+            } catch (error) {
+                alert('❌ Ошибка удаления номинации');
+            }
+        }
+
+        async function deleteNominee(nominationId, nomineeId) {
+            if (!confirm('Вы уверены, что хотите удалить этого номинанта?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch(`/api/admin/nominations/${nominationId}/nominees/${nomineeId}`, {
+                    method: 'DELETE',
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    alert('✅ Номинант удален!');
+                    loadNominees();
+                } else {
+                    alert('❌ Ошибка удаления номинанта');
+                }
+            } catch (error) {
+                alert('❌ Ошибка удаления номинанта');
+            }
+        }
+
+        function renderNominations() {
+  if (!nominations || nominations.length === 0) {
+    nominationsContainer.innerHTML = `
+      <div style="text-align: center; padding: 3rem;">
+        <p style="color: rgba(255, 255, 255, 0.7);">Нет активных номинаций</p>
+      </div>
+    `;
+    return;
+  }
+
+  const specialNominations = nominations.filter(n => n.isSpecial);
+  const regularNominations = nominations.filter(n => !n.isActive);
+  
+  let html = '';
+  
+  // Главные номинации - по центру
+  if (specialNominations.length > 0) {
+    html += '<div class="special-nominations-container">';
+    specialNominations.forEach(nomination => {
+      html += `
+        <div class="nomination-card special" onclick="voteForNomination('${nomination.id}')">
+          <button class="suggest-nominee-btn" onclick="event.stopPropagation(); showSuggestionModal('nominee', '${nomination.id}')" title="Предложить номинанта">
+            <i class="fas fa-user-plus"></i>
+          </button>
+          <div class="nomination-image" style="background-image: url('${nomination.image || 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&h=400&fit=crop'}')"></div>
+          <div class="nomination-content">
+            <h3 class="nomination-title">${nomination.title}</h3>
+            <p class="nomination-description">${nomination.description}</p>
+            <button class="vote-button">
+              <i class="fas fa-vote-yea"></i> Сделать выбор
+            </button>
+          </div>
+        </div>
+      `;
+    });
+    html += '</div>';
+  }
+  
+  // Обычные номинации - сетка
+  if (regularNominations.length > 0) {
+    html += '<h3 class="section-title" style="margin-top: 3rem; font-size: 2rem;">Другие номинации</h3>';
+    html += '<div class="regular-nominations-container">';
+    regularNominations.forEach(nomination => {
+      html += `
+        <div class="nomination-card" onclick="voteForNomination('${nomination.id}')">
+          <button class="suggest-nominee-btn" onclick="event.stopPropagation(); showSuggestionModal('nominee', '${nomination.id}')" title="Предложить номинанта">
+            <i class="fas fa-user-plus"></i>
+          </button>
+          <div class="nomination-image" style="background-image: url('${nomination.image || 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&h=200&fit=crop'}')"></div>
+          <div class="nomination-content">
+            <h3 class="nomination-title">${nomination.title}</h3>
+            <p class="nomination-description">${nomination.description}</p>
+            <button class="vote-button">
+              <i class="fas fa-vote-yea"></i> Сделать выбор
+            </button>
+          </div>
+        </div>
+      `;
+    });
+    html += '</div>';
+  }
+  
+  nominationsContainer.innerHTML = html;
+  nominationsContainer.classList.remove('loading');
+}
+        // Добавьте в loadSuggestions:
+        async function loadSuggestions() {
+    const container = document.getElementById('suggestions-container');
+    container.innerHTML = '<div class="loading"><div class="spinner"></div><p>Загрузка предложений...</p></div>';
+    
+    try {
+        console.log('🔄 Загрузка предложений...');
+        const response = await fetch('/api/admin/suggestions', {
+            credentials: 'include'
+        });
+        
+        console.log('📥 Ответ от сервера:', response.status, response.statusText);
+        
+        if (response.status === 403) {
+            container.innerHTML = '<p style="color: var(--red);">❌ Недостаточно прав для просмотра предложений</p>';
+            return;
+        }
+        
+        if (!response.ok) {
+            const errorText = await response.text();
+            console.error('❌ Ошибка сервера:', errorText);
+            container.innerHTML = `<p style="color: var(--red);">❌ Ошибка ${response.status}: ${response.statusText}</p>`;
+            return;
+        }
+        
+        // Пробуем получить данные как JSON
+        const data = await response.json();
+        console.log('📊 Полученные данные:', typeof data, data);
+        
+        // Проверяем, что это массив
+        if (!Array.isArray(data)) {
+            console.warn('⚠️ Данные не являются массивом, пытаемся преобразовать...');
+            
+            // Если это объект, проверяем есть ли в нем массив
+            if (data && typeof data === 'object') {
+                // Ищем любой массив в объекте
+                const arrays = Object.values(data).filter(item => Array.isArray(item));
+                if (arrays.length > 0) {
+                    // Используем первый найденный массив
+                    renderSuggestions(arrays[0], container);
+                    return;
+                }
+            }
+            
+            container.innerHTML = '<p style="color: var(--red);">❌ Некорректный формат данных предложений</p>';
+            return;
+        }
+        
+        // Если это массив, рендерим
+        renderSuggestions(data, container);
+        
+    } catch (error) {
+        console.error('❌ Ошибка загрузки предложений:', error);
+        container.innerHTML = `
+            <div style="text-align: center; padding: 2rem;">
+                <p style="color: var(--red);">❌ Ошибка загрузки предложений</p>
+                <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; margin-top: 1rem;">
+                    ${error.message}
+                </p>
+                <button onclick="loadSuggestions()" class="btn btn-primary" style="margin-top: 1rem;">
+                    <i class="fas fa-redo"></i> Попробовать снова
+                </button>
+            </div>
+        `;
+    }
+}
+
+// Вспомогательная функция для рендеринга предложений
+function renderSuggestions(suggestions, container) {
+    if (!suggestions || suggestions.length === 0) {
+        container.innerHTML = '<p style="color: rgba(255, 255, 255, 0.7);">Нет предложений</p>';
+        return;
+    }
+    
+    let html = '<div class="cards-grid">';
+    
+    suggestions.forEach(suggestion => {
+        const statusColor = {
+            pending: 'var(--orange)',
+            approved: 'var(--green)',
+            rejected: 'var(--red)'
+        }[suggestion.status] || 'var(--orange)';
+        
+        const statusText = {
+            pending: '⏳ На рассмотрении',
+            approved: '✅ Одобрено',
+            rejected: '❌ Отклонено'
+        }[suggestion.status] || '⏳ На рассмотрении';
+        
+        const typeText = suggestion.type === 'nomination' ? 'Номинация' : 'Номинант';
+        
+        html += `
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">${suggestion.title || 'Без названия'}</h4>
+                    <span style="color: ${statusColor}; font-weight: 600;">
+                        ${statusText}
+                    </span>
+                </div>
+                <p><strong>Тип:</strong> ${typeText}</p>
+                <p><strong>От:</strong> ${suggestion.suggestedBy || 'Неизвестно'}</p>
+                <p><strong>Дата:</strong> ${suggestion.createdAt ? new Date(suggestion.createdAt).toLocaleDateString() : 'Неизвестно'}</p>
+                <p style="margin: 1rem 0; color: rgba(255, 255, 255, 0.9);">${suggestion.description || 'Нет описания'}</p>
+                
+                ${suggestion.image ? `
+                    <p style="margin: 0.5rem 0;">
+                        <strong>Изображение:</strong> 
+                        <a href="${suggestion.image}" target="_blank" style="color: var(--orange);">ссылка</a>
+                    </p>
+                ` : ''}
+                
+                ${suggestion.link ? `
+                    <p style="margin: 0.5rem 0;">
+                        <strong>Ссылка:</strong> 
+                        <a href="${suggestion.link}" target="_blank" style="color: var(--orange);">${suggestion.link}</a>
+                    </p>
+                ` : ''}
+                
+                ${suggestion.nominationId ? `
+                    <p style="margin: 0.5rem 0;">
+                        <strong>Номинация ID:</strong> ${suggestion.nominationId}
+                    </p>
+                ` : ''}
+                
+                ${suggestion.status === 'pending' ? `
+                    <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+                        <button class="btn btn-small btn-success" onclick="approveSuggestion('${suggestion.id}')">
+                            <i class="fas fa-check"></i> Одобрить
+                        </button>
+                        <button class="btn btn-small btn-danger" onclick="rejectSuggestion('${suggestion.id}')">
+                            <i class="fas fa-times"></i> Отклонить
+                        </button>
+                    </div>
+                ` : ''}
+                
+                ${suggestion.processedResult ? `
+                    <p style="margin-top: 1rem; color: var(--orange);">
+                        <i class="fas fa-info-circle"></i> ${suggestion.processedResult}
+                    </p>
+                ` : ''}
+            </div>
+        `;
+    });
+    
+    html += '</div>';
+    container.innerHTML = html;
+}
+
+// Добавьте функции для управления предложениями
+async function approveSuggestion(id) {
+    if (!confirm('Одобрить это предложение?')) return;
+    
+    try {
+        const response = await fetch(`/api/admin/suggestions/${id}/approve`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({}),
+            credentials: 'include'
+        });
+        
+        if (response.ok) {
+            const result = await response.json();
+            alert(`✅ ${result.message || 'Предложение одобрено!'}`);
+            loadSuggestions();
+            
+            // Если создана номинация или номинант, обновляем соответствующие списки
+            if (result.nomination) {
+                loadNominationsForAdmin();
+            } else if (result.nominee) {
+                loadNominationsForSelect();
+            }
+        } else {
+            const data = await response.json();
+            alert(`❌ ${data.error || 'Ошибка одобрения предложения'}`);
+        }
+    } catch (error) {
+        console.error('Ошибка одобрения предложения:', error);
+        alert('❌ Ошибка одобрения предложения');
+    }
+}
+
+async function rejectSuggestion(id) {
+  if (!confirm('Отклонить это предложение?')) return;
+  
+  try {
+    const response = await fetch(`/api/admin/suggestions/${id}/reject`, {
+      method: 'PATCH',
+      credentials: 'include'
+    });
+    
+    if (response.ok) {
+      alert('✅ Предложение отклонено');
+      loadSuggestions();
+    } else {
+      const data = await response.json();
+      alert(`❌ ${data.error}`);
+    }
+  } catch (error) {
+    alert('❌ Ошибка отклонения предложения');
+  }
+}
+
+async function deleteSuggestion(id) {
+  if (!confirm('Удалить это предложение?')) return;
+  
+  try {
+    const response = await fetch(`/api/admin/suggestions/${id}`, {
+      method: 'DELETE',
+      credentials: 'include'
+    });
+    
+    if (response.ok) {
+      alert('✅ Предложение удалено');
+      loadSuggestions();
+    } else {
+      const data = await response.json();
+      alert(`❌ ${data.error}`);
+    }
+  } catch (error) {
+    alert('❌ Ошибка удаления предложения');
+  }
+}
+
+// Switch tabs
+function switchTab(tabId) {
+    // Update active nav item
+    navItems.forEach(item => {
+        if (item.getAttribute('data-tab') === tabId) {
+            item.classList.add('active');
+        } else {
+            item.classList.remove('active');
+        }
+    });
+    
+    // Show active tab content
+    tabContents.forEach(content => {
+        if (content.id === tabId) {
+            content.classList.add('active');
+            
+            // Load tab data if needed
+            if (tabId === 'nominees') {
+                loadNominationsForSelect();
+            } else if (tabId === 'users') {
+                loadUsers(); // ← ЭТО НОВАЯ СТРОЧКА
+            } else if (tabId === 'suggestions') {
+                loadSuggestions();
+            } else if (tabId === 'settings') {
+                loadSettings();
+            }
+        } else {
+            content.classList.remove('active');
+        }
+    });
+}
+
+async function loadUsers() {
+    const container = document.getElementById('users-container');
+    container.innerHTML = '<div class="loading"><div class="spinner"></div><p>Загрузка пользователей...</p></div>';
+    
+    try {
+        const response = await fetch('/api/admin/users', { // ← ИЗМЕНЕНО С users-simple НА users
+            credentials: 'include'
+        });
+        
+        if (response.status === 403) {
+            container.innerHTML = '<p style="color: var(--red);">❌ Недостаточно прав</p>';
+            return;
+        }
+        
+        if (!response.ok) {
+            const error = await response.text();
+            container.innerHTML = `<p style="color: var(--red);">❌ Ошибка ${response.status}: ${error}</p>`;
+            return;
+        }
+        
+        const users = await response.json();
+        
+        if (users.length === 0) {
+            container.innerHTML = '<p style="color: rgba(255, 255, 255, 0.7);">Нет пользователей</p>';
+            return;
+        }
+    
+    // Простая таблица с логинами и паролями
+    let html = `
+      <div style="overflow-x: auto;">
+        <table style="width: 100%; border-collapse: collapse;">
+          <thead>
+            <tr style="background: var(--gray-light);">
+              <th style="padding: 1rem; text-align: left; color: var(--orange);">ID</th>
+              <th style="padding: 1rem; text-align: left; color: var(--orange);">Логин</th>
+              <th style="padding: 1rem; text-align: left; color: var(--orange);">Пароль</th>
+              <th style="padding: 1rem; text-align: left; color: var(--orange);">Роль</th>
+              <th style="padding: 1rem; text-align: left; color: var(--orange);">Статус</th>
+              <th style="padding: 1rem; text-align: left; color: var(--orange);">Действия</th>
+            </tr>
+          </thead>
+          <tbody>
+    `;
+    
+    users.forEach(user => {
+      const statusColor = user.isActive ? 'var(--green)' : 'var(--red)';
+      const statusText = user.isActive ? '✅ Активен' : '❌ Заблокирован';
+      
+      html += `
+        <tr style="border-bottom: 1px solid var(--gray-light);">
+          <td style="padding: 1rem; color: rgba(255, 255, 255, 0.8); font-family: monospace; font-size: 0.9rem;">
+            ${user.id.substring(0, 8)}...
+          </td>
+          <td style="padding: 1rem; font-weight: 600; color: var(--white);">
+            ${user.username}
+          </td>
+          <td style="padding: 1rem; font-family: monospace; background: rgba(0,0,0,0.2); border-radius: 4px;">
+            <span style="color: var(--gold);">${user.password}</span>
+            <button onclick="copyToClipboard('${user.password}')" style="
+              margin-left: 0.5rem;
+              background: transparent;
+              border: 1px solid var(--orange);
+              color: var(--orange);
+              padding: 0.2rem 0.5rem;
+              border-radius: 4px;
+              cursor: pointer;
+              font-size: 0.8rem;
+            ">
+              Копировать
+            </button>
+          </td>
+          <td style="padding: 1rem;">
+            <span style="
+              background: ${user.role === 'admin' ? 'var(--orange)' : 'var(--blue)'};
+              color: white;
+              padding: 0.3rem 0.8rem;
+              border-radius: 20px;
+              font-size: 0.8rem;
+              font-weight: 600;
+            ">
+              ${user.role === 'admin' ? 'Администратор' : 'Пользователь'}
+            </span>
+          </td>
+          <td style="padding: 1rem; color: ${statusColor}; font-weight: 600;">
+            ${statusText}
+          </td>
+          <td style="padding: 1rem;">
+            <button class="btn btn-small ${user.isActive ? 'btn-danger' : 'btn-success'}" 
+                    onclick="toggleUser('${user.id}', ${!user.isActive})">
+              ${user.isActive ? '<i class="fas fa-ban"></i>' : '<i class="fas fa-check"></i>'}
+              ${user.isActive ? 'Заблокировать' : 'Активировать'}
+            </button>
+          </td>
+        </tr>
+      `;
+    });
+    
+    html += `
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top: 2rem; padding: 1rem; background: rgba(255, 107, 53, 0.1); border-radius: 10px;">
+        <p style="color: var(--orange); margin-bottom: 0.5rem;"><i class="fas fa-info-circle"></i> Всего пользователей: ${users.length}</p>
+        <p style="font-size: 0.9rem; color: rgba(255, 255, 255, 0.8);">
+          Администраторов: ${users.filter(u => u.role === 'admin').length}<br>
+          Активных: ${users.filter(u => u.isActive).length}<br>
+          Проголосовавших: ${users.filter(u => u.hasVoted).length}
+        </p>
+      </div>
+    `;
+    
+    container.innerHTML = html;
+    
+  } catch (error) {
+    console.error('Ошибка загрузки пользователей:', error);
+    container.innerHTML = '<p style="color: var(--red);">❌ Ошибка загрузки пользователей</p>';
+    }
+}
+
+// Функция копирования пароля
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text)
+    .then(() => {
+      alert('✅ Пароль скопирован в буфер обмена!');
+    })
+    .catch(err => {
+      console.error('Ошибка копирования:', err);
+      alert('❌ Не удалось скопировать пароль');
+    });
+}
+
+        // Refresh data
+        function refreshData() {
+            loadStats();
+            loadNominationsForAdmin();
+            if (document.getElementById('nominations-select').value) {
+                loadNominees();
+            }
+        }
+
+        // Logout
+        async function logout() {
+            try {
+                await fetch('/api/simple-logout', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                window.location.href = '/';
+            } catch (error) {
+                console.error('Logout failed:', error);
+            }
+        }
+
+        // Close modals on ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                modalOverlays.forEach(modal => modal.classList.remove('active'));
+            }
+        });
+
+        // Close modals on outside click
+        modalOverlays.forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

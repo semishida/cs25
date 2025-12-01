@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>China Slay 2025 - Выберите лучших!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --orange: #FF6B35;
+            --orange-dark: #E55A2B;
+            --orange-light: #FF8C5A;
+            --black: #0A0A0A;
+            --gray-dark: #1A1A1A;
+            --gray-light: #2D2D2D;
+            --white: #FFFFFF;
+            --gold: #FFD700;
+            --silver: #C0C0C0;
+            --bronze: #CD7F32;
+        }
+
+        /* Reset & Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 2px solid var(--orange);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .header.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 5px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            color: var(--orange);
+            font-size: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--orange), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(255, 107, 53, 0.3);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(10, 10, 10, 0.9), rgba(26, 26, 26, 0.9)),
+                        url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1920&h=1080&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 107, 53, 0.2) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(255, 215, 0, 0.15) 0%, transparent 50%);
+            animation: float 20s infinite alternate;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--orange), var(--gold), var(--orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 3s infinite alternate;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Nominations Grid */
+        .nominations-section {
+            padding: 5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--orange);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--orange), var(--gold));
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .special-nominations-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 4rem;
+            flex-wrap: wrap;
+        }
+
+        .nominations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .nomination-card {
+            width: 100%;
+            background: linear-gradient(145deg, var(--gray-dark), var(--black));
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid transparent;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nomination-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--orange), var(--gold));
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .nomination-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .nomination-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--orange);
+            box-shadow: 0 20px 40px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Регулярные номинации */
+        .regular-nominations {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .nomination-card.special {
+            width: 500px;
+            max-width: 100%;
+            border: 3px solid var(--gold);
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.1), var(--gray-dark));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nomination-card.special::before {
+            content: '⭐ ГЛАВНАЯ НОМИНАЦИЯ';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(45deg, var(--gold), var(--orange));
+            color: var(--black);
+            text-align: center;
+            font-weight: 800;
+            font-size: 0.9rem;
+            padding: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+
+        /* Обычные номинации - сетка */
+        .regular-nominations-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            justify-items: center;
+        }
+        
+        @media (max-width: 1200px) {
+            .regular-nominations-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .regular-nominations-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .nomination-card.special {
+                width: 100%;
+            }
+        }
+
+        .nomination-card.special .nomination-title {
+            color: var(--gold);
+            font-size: 1.8rem;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .nomination-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* Кнопка предложения номинанта */
+        .suggest-nominee-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(76, 175, 80, 0.9);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            z-index: 3;
+        }
+
+        .suggest-nominee-btn:hover {
+            background: #2E7D32;
+            transform: scale(1.1);
+        }
+
+        .nomination-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: linear-gradient(transparent, rgba(10, 10, 10, 0.9));
+        }
+
+        .special-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: linear-gradient(45deg, var(--gold), var(--orange));
+            color: var(--black);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            z-index: 2;
+        }
+
+        .nomination-content {
+            padding: 1.5rem;
+        }
+
+        .nomination-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            color: var(--white);
+        }
+
+        .nomination-description {
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            min-height: 60px;
+        }
+
+        .vote-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(45deg, var(--orange), var(--orange-dark));
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .vote-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        .vote-button:active {
+            transform: translateY(0);
+        }
+
+        /* Кнопка предложения номинации */
+        .suggest-nomination-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(45deg, #4CAF50, #2E7D32);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+
+        .suggest-nomination-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(76, 175, 80, 0.4);
+        }
+
+        /* Login Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal {
+            background: linear-gradient(145deg, var(--gray-dark), var(--black));
+            border-radius: 20px;
+            padding: 2.5rem;
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid var(--orange);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: slideUp 0.4s ease;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            color: var(--orange);
+            font-size: 1.5rem;
+            cursor: pointer;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            background: var(--orange);
+            color: white;
+        }
+
+        .modal-title {
+            color: var(--orange);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: var(--black);
+            border: 2px solid var(--gray-light);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(255, 107, 53, 0.3);
+        }
+
+        /* User Info */
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--orange);
+            font-weight: 600;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--orange), var(--gold));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--gray-dark);
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 2px solid var(--orange);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--orange);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .nomination-card.special {
+                grid-column: span 1;
+            }
+            
+            .nominations-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--orange);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 107, 53, 0.3);
+            border-top-color: var(--orange);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Suggestion Button */
+        .suggestion-button {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(45deg, var(--orange), var(--orange-dark));
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 100;
+            border: none;
+        }
+
+        .suggestion-button:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 15px 30px rgba(255, 107, 53, 0.6);
+        }
+
+        /* Admin Button */
+        .admin-button {
+            background: linear-gradient(45deg, var(--gold), var(--orange));
+            color: var(--black);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .admin-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">🏆</div>
+                <div class="logo-text">China Slay 2025</div>
+            </div>
+            <div class="nav-buttons">
+                <div id="user-info" style="display: none;">
+                    <div class="user-info">
+                        <div class="user-avatar" id="user-avatar">U</div>
+                        <span id="username-display"></span>
+                        <button onclick="logout()" style="
+                            background: transparent;
+                            border: 1px solid var(--orange);
+                            color: var(--orange);
+                            padding: 0.5rem 1rem;
+                            border-radius: 20px;
+                            cursor: pointer;
+                            font-weight: 600;
+                            margin-left: 1rem;
+                        ">Выйти</button>
+                    </div>
+                </div>
+                <div id="login-buttons">
+                    <button onclick="showLogin()" class="vote-button">
+                        <i class="fas fa-sign-in-alt"></i> Войти
+                    </button>
+                </div>
+                <a href="/admin" class="admin-button">
+                    <i class="fas fa-cog"></i> Админ
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">China Slay 2025</h1>
+            <p class="hero-subtitle">Выберите лучших в каждой номинации. Ваш голос определяет победителей!</p>
+            <div style="margin-top: 3rem; display: flex; gap: 1.5rem; justify-content: center; flex-wrap: wrap;">
+                <button onclick="scrollToNominations()" class="vote-button" style="padding: 1rem 2rem; font-size: 1.1rem;">
+                    <i class="fas fa-vote-yea"></i> Начать голосование
+                </button>
+                <button onclick="showSuggestionModal('nomination')" class="suggest-nomination-btn">
+                    <i class="fas fa-lightbulb"></i> Предложить номинацию
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nominations Section -->
+    <section class="nominations-section" id="nominations">
+        <h2 class="section-title">Номинации</h2>
+        <div id="nominations-container" class="loading">
+            <div class="spinner"></div>
+            <p>Загрузка номинаций...</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="logo" style="justify-content: center; margin-bottom: 2rem;">
+                <div class="logo-icon">🏆</div>
+                <div class="logo-text">China Slay 2025</div>
+            </div>
+            <p style="color: rgba(255, 255, 255, 0.7); max-width: 600px; margin: 0 auto 2rem;">
+                Система голосования для выбора лучших в индустрии. Каждый голос важен!
+            </p>
+            <div class="footer-links">
+                <a href="#nominations" class="footer-link">Номинации</a>
+                <a href="#" onclick="showLogin()" class="footer-link">Войти</a>
+                <a href="/admin" class="footer-link">Админ-панель</a>
+            </div>
+            <p style="color: rgba(255, 255, 255, 0.5); font-size: 0.9rem; margin-top: 2rem;">
+                &copy; 2025 China Slay Awards. Все права защищены.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Suggestion Button -->
+    <button class="suggestion-button" onclick="showSuggestionModal('nomination')">
+        <i class="fas fa-lightbulb"></i>
+    </button>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal">
+            <button class="close-modal" onclick="hideLogin()">&times;</button>
+            <h3 class="modal-title">Вход в систему</h3>
+            <form id="login-form" onsubmit="return false">
+                <div class="form-group">
+                    <label for="login-username">Имя пользователя:</label>
+                    <input type="text" id="login-username" placeholder="Введите логин" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Пароль:</label>
+                    <input type="password" id="login-password" placeholder="Введите пароль" required>
+                </div>
+                <button type="submit" class="vote-button" style="width: 100%;" onclick="login()">
+                    <i class="fas fa-sign-in-alt"></i> Войти
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Suggestion Modal -->
+    <div class="modal-overlay" id="suggestion-modal">
+        <div class="modal" style="max-width: 500px;">
+            <button class="close-modal" onclick="hideSuggestionModal()">&times;</button>
+            <h3 class="modal-title" id="suggestion-modal-title">💡 Предложить идею</h3>
+            <form id="suggestion-form" onsubmit="return false">
+                <div class="form-group">
+                    <label id="suggestion-title-label">Название:</label>
+                    <input type="text" id="suggestion-title" placeholder="Введите название" required>
+                </div>
+                
+                <div class="form-group" id="nomination-select-group" style="display: none;">
+                    <label>Номинация:</label>
+                    <select id="suggestion-nomination" style="
+                        width: 100%;
+                        padding: 0.8rem 1rem;
+                        background: var(--black);
+                        border: 2px solid var(--gray-light);
+                        border-radius: 10px;
+                        color: white;
+                        font-size: 1rem;
+                    ">
+                        <option value="">Загрузка...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Описание:</label>
+                    <textarea id="suggestion-desc" placeholder="Опишите ваше предложение" required style="
+                        width: 100%;
+                        padding: 0.8rem 1rem;
+                        background: var(--black);
+                        border: 2px solid var(--gray-light);
+                        border-radius: 10px;
+                        color: white;
+                        font-size: 1rem;
+                        min-height: 100px;
+                        resize: vertical;
+                        font-family: 'Montserrat', sans-serif;
+                    "></textarea>
+                </div>
+                
+                <button type="submit" class="vote-button" style="width: 100%;" onclick="sendSuggestion()">
+                    <i class="fas fa-paper-plane"></i> Отправить предложение
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let currentUser = null;
+        let nominations = [];
+        let currentSuggestionType = 'nomination';
+        let selectedNominationId = null;
+
+        // DOM Elements
+        const header = document.getElementById('header');
+        const userInfoDiv = document.getElementById('user-info');
+        const loginButtonsDiv = document.getElementById('login-buttons');
+        const usernameDisplay = document.getElementById('username-display');
+        const userAvatar = document.getElementById('user-avatar');
+        const nominationsContainer = document.getElementById('nominations-container');
+        const loginModal = document.getElementById('login-modal');
+        const suggestionModal = document.getElementById('suggestion-modal');
+
+        // Check login status on load
+        document.addEventListener('DOMContentLoaded', async () => {
+            checkSession();
+            loadNominations();
+            setupScrollHeader();
+        });
+
+        // Header scroll effect
+        function setupScrollHeader() {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // Check session
+        async function checkSession() {
+            try {
+                const response = await fetch('/api/simple-me', {
+                    credentials: 'include'
+                });
+                const data = await response.json();
+                
+                if (data.authenticated && data.session.username) {
+                    currentUser = data.session;
+                    showUserInfo();
+                } else {
+                    showLoginButtons();
+                }
+            } catch (error) {
+                console.error('Session check failed:', error);
+                showLoginButtons();
+            }
+        }
+
+        // Show user info
+        function showUserInfo() {
+            userInfoDiv.style.display = 'block';
+            loginButtonsDiv.style.display = 'none';
+            usernameDisplay.textContent = currentUser.username;
+            userAvatar.textContent = currentUser.username.charAt(0).toUpperCase();
+        }
+
+        // Show login buttons
+        function showLoginButtons() {
+            userInfoDiv.style.display = 'none';
+            loginButtonsDiv.style.display = 'block';
+        }
+
+        // Login
+        async function login() {
+            const username = document.getElementById('login-username').value;
+            const password = document.getElementById('login-password').value;
+            
+            if (!username || !password) {
+                alert('Введите логин и пароль');
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/simple-login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password }),
+                    credentials: 'include'
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    currentUser = data.user;
+                    showUserInfo();
+                    hideLogin();
+                    alert(`✅ Добро пожаловать, ${username}!`);
+                } else {
+                    alert(`❌ ${data.error}`);
+                }
+            } catch (error) {
+                alert('❌ Ошибка соединения с сервером');
+            }
+        }
+
+        // Logout
+        async function logout() {
+            try {
+                await fetch('/api/simple-logout', {
+                    method: 'POST',
+                    credentials: 'include'
+                });
+                currentUser = null;
+                showLoginButtons();
+                alert('👋 Вы вышли из системы');
+            } catch (error) {
+                console.error('Logout failed:', error);
+            }
+        }
+
+        // Load nominations
+        async function loadNominations() {
+            try {
+                const response = await fetch('/api/nominations');
+                nominations = await response.json();
+                renderNominations();
+            } catch (error) {
+                nominationsContainer.innerHTML = `
+                    <div style="text-align: center; padding: 3rem;">
+                        <p style="color: #ff6b6b;">❌ Ошибка загрузки номинаций</p>
+                        <button onclick="loadNominations()" class="vote-button" style="margin-top: 1rem;">
+                            <i class="fas fa-redo"></i> Попробовать снова
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // Render nominations
+        function renderNominations() {
+            if (!nominations || nominations.length === 0) {
+                nominationsContainer.innerHTML = `
+                    <div style="text-align: center; padding: 3rem;">
+                        <p style="color: rgba(255, 255, 255, 0.7);">Нет активных номинаций</p>
+                        <button onclick="showSuggestionModal('nomination')" class="suggest-nomination-btn" style="margin-top: 1rem;">
+                            <i class="fas fa-plus"></i> Предложить первую номинацию
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const specialNominations = nominations.filter(n => n.isActive && n.isSpecial);
+            const regularNominations = nominations.filter(n => n.isActive && !n.isSpecial);
+            
+            let html = '';
+            
+            // Главные номинации
+            if (specialNominations.length > 0) {
+                html += `<h2 class="section-title">🏆 Главные номинации</h2>`;
+                html += '<div class="special-nominations-container">';
+                
+                specialNominations.forEach(nomination => {
+                    html += `
+                        <div class="nomination-card special" onclick="voteForNomination('${nomination.id}')">
+                            <button class="suggest-nominee-btn" onclick="event.stopPropagation(); showSuggestionModal('nominee', '${nomination.id}')" 
+                                    title="Предложить номинанта для ${nomination.title}">
+                                <i class="fas fa-user-plus"></i>
+                            </button>
+                            <div class="nomination-image" style="background-image: url('${nomination.image || 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800&h=400&fit=crop'}')"></div>
+                            <div class="nomination-content">
+                                <h3 class="nomination-title">${nomination.title}</h3>
+                                <p class="nomination-description">${nomination.description}</p>
+                                <div style="text-align: center; margin-top: 1rem;">
+                                    <button class="vote-button">
+                                        <i class="fas fa-vote-yea"></i> Сделать выбор
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+            }
+            
+            // Обычные номинации
+            if (regularNominations.length > 0) {
+                html += `<h2 class="section-title" style="margin-top: 4rem;">🏅 Все номинации</h2>`;
+                html += '<div class="regular-nominations-container">';
+                
+                regularNominations.forEach(nomination => {
+                    html += `
+                        <div class="nomination-card" onclick="voteForNomination('${nomination.id}')">
+                            <button class="suggest-nominee-btn" onclick="event.stopPropagation(); showSuggestionModal('nominee', '${nomination.id}')" 
+                                    title="Предложить номинанта для ${nomination.title}">
+                                <i class="fas fa-user-plus"></i>
+                            </button>
+                            <div class="nomination-image" style="background-image: url('${nomination.image || 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&h=250&fit=crop'}')"></div>
+                            <div class="nomination-content">
+                                <h3 class="nomination-title">${nomination.title}</h3>
+                                <p class="nomination-description">${nomination.description}</p>
+                                <div style="text-align: center; margin-top: 1rem;">
+                                    <button class="vote-button">
+                                        <i class="fas fa-vote-yea"></i> Сделать выбор
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                html += '</div>';
+            }
+            
+            // Кнопка предложить еще номинацию в конце
+            html += `
+                <div style="text-align: center; margin-top: 4rem; padding: 2rem;">
+                    <button onclick="showSuggestionModal('nomination')" class="suggest-nomination-btn" style="padding: 1rem 2.5rem; font-size: 1.2rem;">
+                        <i class="fas fa-lightbulb"></i> Предложить новую номинацию
+                    </button>
+                </div>
+            `;
+            
+            nominationsContainer.innerHTML = html;
+            nominationsContainer.classList.remove('loading');
+        }
+
+        // Suggestion functions
+        function showSuggestionModal(type = 'nomination', nominationId = null) {
+            if (!currentUser) {
+                showLogin();
+                alert('⚠️ Для предложения необходимо войти в систему');
+                return;
+            }
+            
+            currentSuggestionType = type;
+            selectedNominationId = nominationId;
+            
+            // Сбрасываем форму
+            document.getElementById('suggestion-form').reset();
+            
+            const titleInput = document.getElementById('suggestion-title');
+            
+            if (type === 'nomination') {
+                document.getElementById('suggestion-modal-title').textContent = '💡 Предложить номинацию';
+                document.getElementById('suggestion-title-label').textContent = 'Название номинации:';
+                titleInput.placeholder = 'Например: Лучший танцор';
+                document.getElementById('nomination-select-group').style.display = 'none';
+            } else {
+                document.getElementById('suggestion-modal-title').textContent = '💡 Предложить номинанта';
+                document.getElementById('suggestion-title-label').textContent = 'Имя номинанта:';
+                titleInput.placeholder = 'Например: Иван Иванов';
+                document.getElementById('nomination-select-group').style.display = 'block';
+                
+                // Загружаем номинации для выбора
+                loadNominationsForSuggestion(nominationId);
+            }
+            
+            suggestionModal.classList.add('active');
+        }
+
+        async function loadNominationsForSuggestion(preselectedId = null) {
+            const select = document.getElementById('suggestion-nomination');
+            select.innerHTML = '<option value="">Загрузка номинаций...</option>';
+            
+            try {
+                const response = await fetch('/api/nominations');
+                const nominations = await response.json();
+                
+                select.innerHTML = '<option value="">Выберите номинацию</option>';
+                
+                nominations.forEach(nomination => {
+                    const selected = preselectedId && nomination.id === preselectedId ? 'selected' : '';
+                    select.innerHTML += `<option value="${nomination.id}" ${selected}>${nomination.title}</option>`;
+                });
+                
+                // Если передана конкретная номинация, устанавливаем ее
+                if (preselectedId) {
+                    select.value = preselectedId;
+                }
+                
+            } catch (error) {
+                select.innerHTML = '<option value="">Ошибка загрузки</option>';
+            }
+        }
+
+        async function sendSuggestion() {
+            const type = currentSuggestionType;
+            const title = document.getElementById('suggestion-title').value;
+            const description = document.getElementById('suggestion-desc').value;
+            
+            if (!title || !description) {
+                alert('Заполните все поля');
+                return;
+            }
+            
+            let suggestionData = {
+                type,
+                title,
+                description,
+                suggestedBy: currentUser.username
+            };
+            
+            // Если это предложение номинанта, добавляем ID номинации
+            if (type === 'nominee') {
+                const nominationId = document.getElementById('suggestion-nomination').value;
+                if (!nominationId) {
+                    alert('Выберите номинацию для номинанта');
+                    return;
+                }
+                suggestionData.nominationId = nominationId;
+            }
+            
+            try {
+                const response = await fetch('/api/suggestions', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(suggestionData),
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    alert('✅ Ваше предложение отправлено! Администратор рассмотрит его в ближайшее время.');
+                    hideSuggestionModal();
+                    document.getElementById('suggestion-form').reset();
+                } else {
+                    const data = await response.json();
+                    alert(`❌ ${data.error}`);
+                }
+            } catch (error) {
+                alert('❌ Ошибка отправки предложения');
+            }
+        }
+
+        // Vote for nomination
+        function voteForNomination(nominationId) {
+            if (!currentUser) {
+                showLogin();
+                alert('⚠️ Для голосования необходимо войти в систему');
+                return;
+            }
+            
+            // Redirect to voting page
+            window.location.href = `/vote/${nominationId}`;
+        }
+
+        // Show/hide modals
+        function showLogin() {
+            loginModal.classList.add('active');
+        }
+
+        function hideLogin() {
+            loginModal.classList.remove('active');
+        }
+
+        function hideSuggestionModal() {
+            suggestionModal.classList.remove('active');
+        }
+
+        // Scroll to nominations
+        function scrollToNominations() {
+            document.getElementById('nominations').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Close modals on ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                hideLogin();
+                hideSuggestionModal();
+            }
+        });
+
+        // Close modals on outside click
+        [loginModal, suggestionModal].forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>China Slay 2025 - Главная</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            background: rgba(45, 45, 45, 0.9);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 50px rgba(255, 107, 53, 0.3);
+            border: 3px solid #FF6B35;
+            backdrop-filter: blur(10px);
+        }
+        
+        h1 {
+            color: #FF6B35;
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+        }
+        
+        .hero {
+            margin: 30px 0;
+            padding: 30px;
+            background: rgba(255, 107, 53, 0.1);
+            border-radius: 15px;
+            border: 2px solid #FF6B35;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid #FF6B35;
+            color: white;
+            background: #FF6B35;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #FF6B35;
+        }
+        
+        .btn-secondary:hover {
+            background: #FF6B35;
+            color: white;
+        }
+        
+        .nominations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        
+        .nomination-card {
+            background: rgba(26, 26, 26, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid #444;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+        
+        .nomination-card:hover {
+            border-color: #FF6B35;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.2);
+        }
+        
+        .nomination-card.special {
+            border: 2px solid gold;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(26, 26, 26, 0.7));
+        }
+        
+        .nomination-card h3 {
+            color: #FF6B35;
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .nomination-card.special h3 {
+            color: gold;
+        }
+        
+        .special-badge {
+            background: gold;
+            color: #333;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .status-box {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(26, 26, 26, 0.5);
+            border-radius: 10px;
+            border-left: 4px solid #FF6B35;
+        }
+        
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .stat-item {
+            background: rgba(255, 107, 53, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #FF6B35;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        .login-form {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(26, 26, 26, 0.7);
+            border-radius: 10px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .login-form input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #444;
+            border-radius: 6px;
+            background: #2d2d2d;
+            color: white;
+            font-size: 1rem;
+        }
+        
+        .login-form button {
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏆 China Slay 2025</h1>
+        <div class="hero">
+            <p>Выберите лучших в каждой номинации. Голосуйте за самых достойных!</p>
+            <p style="font-size: 1.1rem; color: #FF8C5A;">Система голосования с моментальными результатами</p>
+        </div>
+        
+        <div class="buttons">
+            <button class="btn" onclick="loadNominations()">
+                🎯 Посмотреть все номинации
+            </button>
+            <button class="btn btn-secondary" onclick="goToAdmin()">
+                ⚙️ Админ-панель
+            </button>
+            <button class="btn" onclick="checkStatus()">
+                📊 Статистика системы
+            </button>
+        </div>
+        
+        <div class="login-form" id="login-form">
+            <h3 style="color: #FF6B35; margin-bottom: 15px;">🔐 Вход в систему</h3>
+            <input type="text" id="username" placeholder="Логин" value="test">
+            <input type="password" id="password" placeholder="Пароль" value="test123">
+            <button class="btn" onclick="login()">Войти</button>
+            <div id="login-status" style="margin-top: 15px; font-size: 0.9em;"></div>
+        </div>
+        
+        <div id="nominations-container" style="display: none;">
+            <h2 style="color: #FF8C5A; margin-bottom: 20px;">🏅 Все номинации</h2>
+            <div class="nominations-grid" id="nominations-grid"></div>
+        </div>
+        
+        <div class="status-box" id="status-box" style="display: none;">
+            <h3 style="color: #FF8C5A; margin-bottom: 15px;">📊 Статистика системы</h3>
+            <div class="status-grid" id="status-grid"></div>
+        </div>
+        
+        <div class="footer">
+            <p>Для управления системой используйте <a href="/admin" style="color: #FF6B35;">админ-панель</a></p>
+            <p>Тестовые аккаунты: <strong>admin/admin123</strong> (администратор) | <strong>test/test123</strong> (пользователь)</p>
+            <p>API доступно по адресу: <code>/api/*</code></p>
+        </div>
+    </div>
+    
+    <script>
+        // Проверка статуса системы
+        async function checkStatus() {
+            const box = document.getElementById('status-box');
+            const grid = document.getElementById('status-grid');
+            
+            box.style.display = 'block';
+            grid.innerHTML = '<div>Загрузка...</div>';
+            
+            try {
+                const response = await fetch('/api/health');
+                const data = await response.json();
+                
+                grid.innerHTML = `
+                    <div class="stat-item">
+                        <div class="stat-number">${data.stats.nominations}</div>
+                        <div class="stat-label">Номинаций</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">${data.stats.users}</div>
+                        <div class="stat-label">Пользователей</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">${data.stats.votes}</div>
+                        <div class="stat-label">Голосов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" style="color: #4CAF50;">✅</div>
+                        <div class="stat-label">Статус API</div>
+                    </div>
+                `;
+                
+            } catch (error) {
+                grid.innerHTML = '<div style="color: #ff6b6b;">Ошибка загрузки статистики</div>';
+            }
+        }
+        
+        // Загрузка номинаций
+        async function loadNominations() {
+            const container = document.getElementById('nominations-container');
+            const grid = document.getElementById('nominations-grid');
+            
+            container.style.display = 'block';
+            grid.innerHTML = '<div>Загрузка номинаций...</div>';
+            
+            try {
+                const response = await fetch('/api/nominations');
+                const nominations = await response.json();
+                
+                if (nominations.length === 0) {
+                    grid.innerHTML = '<div style="color: #888; padding: 20px;">Нет активных номинаций</div>';
+                    return;
+                }
+                
+                grid.innerHTML = nominations.map(nomination => `
+                    <div class="nomination-card ${nomination.isSpecial ? 'special' : ''}">
+                        ${nomination.isSpecial ? '<div class="special-badge">⭐ Главная номинация</div>' : ''}
+                        <h3>${nomination.title}</h3>
+                        <p style="margin-bottom: 15px; line-height: 1.5;">${nomination.description}</p>
+                        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #333;">
+                            <button class="btn" onclick="viewNominees('${nomination.id}')" style="padding: 10px 20px; font-size: 0.9rem;">
+                                👥 Посмотреть номинантов
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                grid.innerHTML = '<div style="color: #ff6b6b; padding: 20px;">Ошибка загрузки номинаций</div>';
+            }
+        }
+        
+        // Просмотр номинантов
+        async function viewNominees(nominationId) {
+            try {
+                const response = await fetch(`/api/nominations/${nominationId}/nominees`);
+                const nominees = await response.json();
+                
+                alert(`Номинантов: ${nominees.length}\n\n` +
+                      nominees.map(n => `• ${n.name} (голосов: ${n.votes || 0})`).join('\n'));
+            } catch (error) {
+                alert('Ошибка загрузки номинантов');
+            }
+        }
+        
+        // Вход в систему
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const status = document.getElementById('login-status');
+            
+            if (!username || !password) {
+                status.innerHTML = '<span style="color: #ff6b6b;">Введите логин и пароль</span>';
+                return;
+            }
+            
+            status.innerHTML = '<span style="color: #FF8C5A;">Вход...</span>';
+            
+            try {
+                const response = await fetch('/api/simple-login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password }),
+                    credentials: 'include'
+                });
+                
+                const data = await response.json();
+                
+                if (response.ok) {
+                    status.innerHTML = `<span style="color: #4CAF50;">
+                        ✅ Успешный вход! Добро пожаловать, ${data.user.username}
+                    </span>`;
+                    
+                    // Показываем дополнительные возможности
+                    document.querySelector('.buttons').innerHTML += `
+                        <button class="btn" onclick="checkSession()" style="background: #4CAF50;">
+                            👤 Проверить сессию
+                        </button>
+                    `;
+                    
+                } else {
+                    status.innerHTML = `<span style="color: #ff6b6b;">❌ ${data.error}</span>`;
+                }
+                
+            } catch (error) {
+                status.innerHTML = '<span style="color: #ff6b6b;">❌ Ошибка соединения с сервером</span>';
+            }
+        }
+        
+        // Проверка сессии
+        async function checkSession() {
+            try {
+                const response = await fetch('/api/simple-me', {
+                    credentials: 'include'
+                });
+                const data = await response.json();
+                
+                alert(`ID сессии: ${data.sessionId}\n\n` +
+                      `Аутентифицирован: ${data.authenticated ? 'Да' : 'Нет'}\n` +
+                      `Пользователь: ${data.session.username || 'Не авторизован'}\n` +
+                      `Роль: ${data.session.role || 'Не определена'}`);
+            } catch (error) {
+                alert('Ошибка проверки сессии');
+            }
+        }
+        
+        // Переход в админ-панель
+        function goToAdmin() {
+            window.location.href = '/admin';
+        }
+        
+        // Автоматическая проверка статуса при загрузке
+        document.addEventListener('DOMContentLoaded', checkStatus);
+    </script>
+</body>
+</html>

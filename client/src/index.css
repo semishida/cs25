@@ -1,0 +1,24 @@
+/* Можно скопировать CSS из вашего оригинального проекта */
+:root {
+    --orange-primary: #FF6B35;
+    --orange-dark: #E55A2B;
+    --orange-light: #FF8C5A;
+    --black: #1A1A1A;
+    --gray-dark: #2D2D2D;
+    --gray-light: #404040;
+    --white: #FFFFFF;
+    --text-light: #E0E0E0;
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--black);
+    color: var(--text-light);
+    min-height: 100vh;
+  }

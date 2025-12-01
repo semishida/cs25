@@ -1,0 +1,26 @@
+{
+    "name": "vote-app",
+    "version": "1.0.0",
+    "description": "China Slay 2025 Voting System",
+    "main": "server/app.js",
+    "scripts": {
+        "start": "node server/app.js",
+        "dev": "nodemon server/app.js",
+        "clean": "node server/utils/cleanRedis.js"
+    },
+    "dependencies": {
+        "axios": "^1.6.2",
+        "cookie-parser": "^1.4.7",
+        "cors": "^2.8.5",
+        "dotenv": "^16.3.1",
+        "express": "^4.18.2",
+        "express-session": "^1.18.0",
+        "helmet": "^7.1.0",
+        "ioredis": "^5.3.2",
+        "morgan": "^1.10.0",
+        "uuid": "^9.0.1"
+    },
+    "devDependencies": {
+        "nodemon": "^3.1.11"
+    }
+}
